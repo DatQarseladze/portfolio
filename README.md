@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Davit Karseladze — portfolio
 
-## Getting Started
+A samurai-themed portfolio: scroll to draw a katana from its scabbard, read the story in chapters, turn the sound on.
 
-First, run the development server:
+- **The katana is generated in code** (`src/lib/katana.ts`) — no 3D model to download.
+- **The soundtrack is synthesized live** with Web Audio (`src/lib/ambient.ts`) — no audio file.
+- **three.js loads only near the sword section**; the rest of the page is static HTML.
+- **The contact form sends real email** through Resend (`src/app/api/contact/route.ts`).
+
+## Edit the content
+
+Everything the site says is in **`src/content/profile.ts`**: name, tagline, the five blade chapters, career path, projects, certificates, skills, languages and links. Components only render it.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # fill in to test the contact form
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Contact form setup (free)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Create an account at [resend.com](https://resend.com) and an API key.
+2. Set `RESEND_API_KEY` and `CONTACT_TO_EMAIL` (in `.env.local` locally, in Vercel's environment variables in production).
+3. Without your own domain, Resend sends from `onboarding@resend.dev` and only delivers to the email of your Resend account — so use that email as `CONTACT_TO_EMAIL`. With a domain verified in Resend, set `CONTACT_FROM_EMAIL` and any recipient works.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy to Vercel (free)
 
-## Learn More
+1. Push this repository to GitHub.
+2. On [vercel.com](https://vercel.com), **Add New → Project**, import the repository. The defaults are right for Next.js.
+3. Under **Settings → Environment Variables**, add `RESEND_API_KEY` and `CONTACT_TO_EMAIL`, then redeploy.
+4. The site is live at `https://<project>.vercel.app`. A custom domain can be added under **Settings → Domains**.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint |
